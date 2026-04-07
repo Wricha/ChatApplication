@@ -131,7 +131,7 @@ pip install -r requirements.txt
 cp .env.example .env
 ```
 
-Edit `.env` with your values (see [Environment Variables](#environment-variables) below).
+Edit `.env` with your values
 
 ### 5. Set up your Neon database
 
@@ -201,7 +201,7 @@ DATABASE_URL=postgresql://postgres:password@localhost:5432/chatdb
 **Login request body:**
 ```json
 {
-  "username": "alice",
+  "username": "ram",
   "password": "secret123"
 }
 ```
@@ -221,10 +221,9 @@ DATABASE_URL=postgresql://postgres:password@localhost:5432/chatdb
 
 | Method | Endpoint | Auth Required | Description |
 |---|---|---|---|
-| `POST` | `/rooms` | Admin only | Create a new chat room |
+| `POST` | `/rooms` | Any user | Create a new chat room |
 | `GET` | `/rooms` | Any user | List all rooms |
 | `GET` | `/rooms/{room_id}` | Any user | Get room details |
-| `DELETE` | `/rooms/{room_id}` | Admin only | Delete a room |
 
 **Create room request body:**
 ```json
@@ -240,7 +239,7 @@ DATABASE_URL=postgresql://postgres:password@localhost:5432/chatdb
 
 | Method | Endpoint | Auth Required | Description |
 |---|---|---|---|
-| `GET` | `/rooms/{room_id}/messages` | Any user | Fetch paginated message history |
+| `GET` | `/rooms/{room_id}/messages` | Any user | Fetch message history |
 
 **Query parameters:**
 
