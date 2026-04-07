@@ -14,7 +14,7 @@ A real-time chat backend built with **FastAPI**, **PostgreSQL**, **WebSockets**,
 - [API Endpoints](#api-endpoints)
 - [WebSocket Chat](#websocket-chat)
 - [Admin Dashboard](#admin-dashboard)
-- [Database Models](#database-models)
+
 
 ---
 
@@ -240,15 +240,6 @@ DATABASE_URL=postgresql://postgres:password@localhost:5432/chatdb
 |---|---|---|---|
 | `GET` | `/rooms/{room_id}/messages` | Any user | Fetch message history |
 
-**Query parameters:**
-
-| Param | Type | Description |
-|---|---|---|
-| `cursor` | integer | Last seen message ID — returns messages older than this |
-| `limit` | integer | Number of messages to return (1–100, default 20) |
-
-**Example:** `GET /rooms/1/messages?cursor=50&limit=20`
-
 ---
 
 ### Admin Analytics — `/admin/analytics`
@@ -344,40 +335,5 @@ All REST endpoints can be tested interactively at http://localhost:8000/docs.
 3. Execute any endpoint directly from the browser
 
 ---
-
-
-## Database Models
-
-### User
-
-| Column | Type | Notes |
-|---|---|---|
-| `id` | Integer PK | Auto-increment |
-| `username` | String(50) | Unique, indexed |
-| `email` | String(120) | Unique, indexed |
-| `hashed_password` | String(255) | bcrypt hash |
-| `role` | Enum | `admin` or `user` |
-| `created_at` | DateTime(tz) | UTC timestamp |
-
-### Room
-
-| Column | Type | Notes |
-|---|---|---|
-| `id` | Integer PK | Auto-increment |
-| `name` | String(100) | Unique |
-| `description` | String(255) | Optional |
-| `created_at` | DateTime(tz) | UTC timestamp |
-
-### Message
-
-| Column | Type | Notes |
-|---|---|---|
-| `id` | Integer PK | Auto-increment |
-| `content` | Text | Message body |
-| `room_id` | FK → Room | Cascade delete |
-| `sender_id` | FK → User | SET NULL on user delete |
-| `created_at` | DateTime(tz) | UTC, indexed |
-
-Composite index on `(room_id, id)` enables efficient cursor-based pagination.
 
 
