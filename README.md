@@ -81,14 +81,13 @@ ChatApplication/
 │   ├── chat.py              
 │   └── analytics.py        
 │
-├── services/                # Business logic services
+├── services/               
 │   └── admin_auth.py
 │   ├── analytics.py              
 │   └── auth.py              
 │   └── websocket_manager.py 
-│
-└── admin/
-    └── __init__.py          # SQLAdmin setup with AdminAuth backend
+
+
 ```
 
 ---
