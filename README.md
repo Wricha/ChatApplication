@@ -10,6 +10,7 @@ A real-time chat backend built with **FastAPI**, **PostgreSQL**, **WebSockets**,
 - [Tech Stack](#tech-stack)
 - [Project Structure](#project-structure)
 - [Getting Started](#getting-started)
+- [Environment Variables](#environment-variables)
 - [API Endpoints](#api-endpoints)
 - [WebSocket Chat](#websocket-chat)
 - [Admin Dashboard](#admin-dashboard)
@@ -158,15 +159,15 @@ The API is now live at **http://localhost:8000**
 
 ---
 
-## 🔧 Environment Variables
+## Environment Variables
 
 Copy `.env.example` to `.env` and fill in the values:
 
 ```env
 SECRET_KEY=your_super_secret_key_minimum_32_characters
 ALGORITHM=HS256
-ACCESS_TOKEN_EXPIRE_MINUTES=60
-DATABASE_URL=postgresql://postgres:password@localhost:5432/chatdb
+ACCESS_TOKEN_EXPIRE_MINUTES= access_token_expire_minutes
+DATABASE_URL=postgresql://username:password@ep-xxx-xxx.us-east-2.aws.neon.tech/neondb?sslmode=require
 ```
 
 | Variable | Description |
@@ -178,7 +179,7 @@ DATABASE_URL=postgresql://postgres:password@localhost:5432/chatdb
 
 ---
 
-## 📡 API Endpoints
+## API Endpoints
 
 ### Authentication — `/auth`
 
