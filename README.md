@@ -10,7 +10,6 @@ A real-time chat backend built with **FastAPI**, **PostgreSQL**, **WebSockets**,
 - [Tech Stack](#tech-stack)
 - [Project Structure](#project-structure)
 - [Getting Started](#getting-started)
-- [Environment Variables](#environment-variables)
 - [API Endpoints](#api-endpoints)
 - [WebSocket Chat](#websocket-chat)
 - [Admin Dashboard](#admin-dashboard)
