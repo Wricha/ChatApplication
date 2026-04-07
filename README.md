@@ -46,7 +46,7 @@ A real-time chat backend built with **FastAPI**, **PostgreSQL**, **WebSockets**,
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 ChatApplication/
